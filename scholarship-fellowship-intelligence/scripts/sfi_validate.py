@@ -90,6 +90,8 @@ def _valid_date(v):
 def _valid_datetime(v):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:\d{2})", v):
         return False
+    # Python 3.9 and 3.10 accept only 3 or 6 fraction digits; 3.11+ accept any number. Use 6 on every version (CC-246).
+    v = re.sub(r"\.(\d+)", lambda m: "." + m.group(1)[:6].ljust(6, "0"), v, count=1)
     try:
         dt.datetime.fromisoformat(v.replace("Z", "+00:00"))
         return True

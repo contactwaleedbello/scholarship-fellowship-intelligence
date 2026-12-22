@@ -63,8 +63,8 @@ PY
   "") ;;
   *) echo "Unknown option: $1" >&2; exit 2;;
 esac
-command -v python3 >/dev/null || { echo "Python 3.11 or newer is required. Install Python first." >&2; exit 1; }
-python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' || { echo "Python 3.11 or newer is required (you have $(python3 --version))." >&2; exit 1; }
+command -v python3 >/dev/null || { echo "Python 3.9 or newer is required. Install Python first." >&2; exit 1; }
+python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || { echo "Python 3.9 or newer is required (you have $(python3 --version))." >&2; exit 1; }
 mkdir -p "$DEST_ROOT"
 rm -rf "${DEST:?}"
 cp -r "$SRC" "$DEST"

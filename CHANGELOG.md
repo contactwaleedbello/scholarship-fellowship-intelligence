@@ -28,3 +28,9 @@
 
 ## Public release
 - The milestone build records (`M01` to `M15`), the CC-244 test evidence (`eval/`) and the old git history are not part of the public repository. Earlier entries above name files in them (for example `M15/MANIFEST.sha256`, `eval/cc244/RESULTS.md`); those files are in the maintainer's private archive. The skill's references such as "M01/07 §2.4" point to the same archive. Skill behaviour, scripts and tests are unchanged: 627 tests pass.
+
+## CC-246: Python 3.9 or newer (was 3.11)
+- Approved by the maintainer. The minimum Python is now 3.9, so the Python that comes with a Mac works without Homebrew. Changed: `install.sh` check, `SKILL.md` section 2, README.
+- One code change: `sfi_validate._valid_datetime` pads or cuts the fraction of a second to 6 digits before parsing. Before, a timestamp such as `10:00:00.5Z` was valid on 3.11 and later and refused on 3.9 and 3.10. Now it is valid on all of them. The `sfi_dates` and other date checks already allowed one form only, so they did not change.
+- 3 new tests (`tests/test_m17_python39.py`); the timestamp test fails on 3.9 without the fix.
+- Tested on Linux only. Not tested on a Mac, and not tested on Apple's own Python 3.9 (different SSL library).

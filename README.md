@@ -6,7 +6,7 @@ The skill is the folder `scholarship-fellowship-intelligence/`. The `M01` to `M1
 
 ## What you need
 - Claude Code (the app or the terminal).
-- Python 3.11 or newer. The skill uses only the Python standard library. There is nothing to `pip install`.
+- Python 3.9 or newer. The skill uses only the Python standard library. There is nothing to `pip install`.
 - Git, to download this repository.
 
 ## Install on claude.ai: web, desktop and phone
@@ -33,7 +33,7 @@ npx skills add contactwaleedbello/scholarship-fellowship-intelligence --skill sc
 
 It lists the agents it finds on your computer and copies the skill into each one's skills folder. It always writes the shared `~/.agents/skills/` folder, which many agents read (for example Codex, Gemini CLI, Cursor and GitHub Copilot). To pick agents yourself, add `--agent claude-code codex` and so on. Run `npx skills add --help` for the list.
 
-The agent must be able to run shell commands. The skill's scripts do the dates, scores and checks, and they need Python 3.11 or newer.
+The agent must be able to run shell commands. The skill's scripts do the dates, scores and checks, and they need Python 3.9 or newer.
 
 ## Install in Claude Code only
 
@@ -45,7 +45,7 @@ cd scholarship-fellowship-intelligence
 
 The script copies the skill to `~/.claude/skills/scholarship-fellowship-intelligence/`, then checks the copy holds no candidate data. Run it again any time to update. Start a new Claude Code session so it loads the skill.
 
-**Python 3.11 or newer.** Check with `python3 --version`. A Mac often has an older Python (3.9). If yours is older, install a current one from python.org. Homebrew (`brew install python@3.13`) also works but is optional. The skill needs nothing else.
+**Python 3.9 or newer.** Check with `python3 --version`. The Python that comes with a Mac (3.9) is enough, so you do not need Homebrew or any extra install. If `python3` is missing or older, install the current version from python.org.
 
 **Windows:** use WSL (Windows Subsystem for Linux). Plain Windows Python is not supported, because `sfi_fetch.py` imports two Unix-only modules. This is not tested on Windows.
 
@@ -88,7 +88,7 @@ python3 -I tests/test_contracts_and_gates.py
 Each file in `tests/` runs on its own the same way.
 
 ## Limits
-Tested on Python 3.11, 3.12 and 3.13. The installer was tested from a local copy. I did not test that every listed agent loads the skill, or the install straight from GitHub. The skill was checked with synthetic candidates only. It does not guarantee any result. Check every deadline and rule on the programme's own page before you act.
+Tested on Python 3.9, 3.10, 3.11, 3.12 and 3.13, all on Linux. Not yet tested on a Mac. The installer was tested from a local copy. I did not test that every listed agent loads the skill, or the install straight from GitHub. The skill was checked with synthetic candidates only. It does not guarantee any result. Check every deadline and rule on the programme's own page before you act.
 
 ## Licence
 

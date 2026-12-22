@@ -31,7 +31,7 @@ When a request conflicts with a rule, state the rule and its reason in one sente
 Do these once per session, before the first mode:
 
 1. **Date.** Get today's date from the system or a date tool. Never assume it. All scripts take `--today` or a bundle `today`.
-2. **Capabilities (FR-K1).** Check and state in one line what is available: web fetch or search; subagents; Python 3.11 or later (run `python3 --version`; older versions are not tested); a writable home folder; a scheduling tool. Use the fallbacks in section 7 for anything missing.
+2. **Capabilities (FR-K1).** Check and state in one line what is available: web fetch or search; subagents; Python 3.9 or later (run `python3 --version`; older versions are not tested); a writable home folder; a scheduling tool. Use the fallbacks in section 7 for anything missing.
 3. **Data folder.** Run `python3 -I scripts/sfi_store.py check`. If the folder does not exist yet, explain what will be stored and where, and ask for consent before `init --candidate-consent`. Without consent or without a file system, keep records in the chat for the candidate to save, and say so.
 4. **Load.** If a profile exists, read it with `sfi_store.py get --contract candidate-profile --key CANDIDATE_ID`. State the profile version and date in one line.
 
