@@ -1,0 +1,66 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "evidence-entry.schema.json",
+ "title": "evidence-entry",
+ "description": "Evidence ledger entry (FR-F1\u2013F3, M01/07 \u00a72.1).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "evidence_id",
+  "candidate_id",
+  "claim",
+  "state",
+  "material",
+  "set_by",
+  "recorded_on"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "evidence_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "candidate_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "claim": {
+   "type": "string",
+   "minLength": 1
+  },
+  "state": {
+   "$ref": "common.schema.json#/$defs/evidence_state"
+  },
+  "material": {
+   "type": "boolean"
+  },
+  "support": {
+   "type": "string",
+   "minLength": 1,
+   "description": "What supports it: document name, record, or the candidate's confirmation"
+  },
+  "set_by": {
+   "enum": [
+    "SFI",
+    "CANDIDATE",
+    "REVIEWER",
+    "SCRIPT"
+   ]
+  },
+  "recorded_on": {
+   "type": "string",
+   "format": "date"
+  },
+  "expires_on": {
+   "type": "string",
+   "format": "date"
+  },
+  "contradicts": {
+   "type": "array",
+   "items": {
+    "$ref": "common.schema.json#/$defs/id"
+   }
+  }
+ }
+}

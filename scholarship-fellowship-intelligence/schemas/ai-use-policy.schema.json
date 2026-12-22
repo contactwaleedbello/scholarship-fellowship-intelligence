@@ -1,0 +1,81 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "ai-use-policy.schema.json",
+ "title": "ai-use-policy",
+ "description": "Programme AI-use policy for one cycle (FR-D2, FR-D3, M01/07 §2.3).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "opportunity_id",
+  "cycle",
+  "state"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "opportunity_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "cycle": {
+   "$ref": "common.schema.json#/$defs/cycle"
+  },
+  "state": {
+   "enum": [
+    "NOT_YET_CHECKED",
+    "CHECKED_SILENT",
+    "CHECKED_RESTRICTED",
+    "CHECKED_BANNED"
+   ]
+  },
+  "checked_on": {
+   "type": "string",
+   "format": "date"
+  },
+  "source_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "policy_quote": {
+   "type": "string",
+   "minLength": 1
+  },
+  "disclosure_required": {
+   "type": "boolean"
+  },
+  "actions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "action",
+     "permitted"
+    ],
+    "properties": {
+     "action": {
+      "type": "string",
+      "minLength": 1
+     },
+     "permitted": {
+      "enum": [
+       "YES",
+       "NO",
+       "UNCLEAR"
+      ]
+     },
+     "quote": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "notes": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Optional. SFI's plain-English notes on the policy: what is unclear, what to ask the programme, what the candidate must do. Not the programme's words (those go in policy_quote)"
+  }
+ }
+}

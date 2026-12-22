@@ -1,0 +1,108 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "review-finding.schema.json",
+ "title": "review-finding",
+ "description": "Review finding (FR-I4, FR-I6, M01/07 \u00a72.4).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "finding_id",
+  "artifact_id",
+  "round",
+  "reviewer",
+  "isolation",
+  "severity",
+  "issue",
+  "status"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "finding_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "artifact_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "round": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 3
+  },
+  "reviewer": {
+   "type": "string",
+   "minLength": 1
+  },
+  "isolation": {
+   "enum": [
+    "CONTEXT_ISOLATED_SAME_MODEL",
+    "DIFFERENT_MODEL",
+    "NOT_ISOLATED",
+    "SCRIPT"
+   ]
+  },
+  "perspective": {
+   "type": "string",
+   "minLength": 1
+  },
+  "severity": {
+   "$ref": "common.schema.json#/$defs/severity"
+  },
+  "quote": {
+   "type": "string",
+   "minLength": 1
+  },
+  "issue": {
+   "type": "string",
+   "minLength": 1
+  },
+  "fix": {
+   "type": "string",
+   "minLength": 1
+  },
+  "status": {
+   "enum": [
+    "OPEN",
+    "FIXED",
+    "WAIVED",
+    "WONT_FIX"
+   ]
+  },
+  "waiver_reason": {
+   "type": "string",
+   "minLength": 1
+  },
+  "waived_by": {
+   "enum": [
+    "CANDIDATE"
+   ]
+  },
+  "resolution": {
+   "type": "string",
+   "minLength": 1,
+   "description": "What fixed it, and the round that re-checked it"
+  },
+  "fix_kind": {
+   "enum": [
+    "TEXT_CHANGED",
+    "TEXT_ADDED",
+    "EVIDENCE_ADDED"
+   ],
+   "description": "How a FIXED finding was fixed. TEXT_ADDED and EVIDENCE_ADDED keep the quoted text on purpose (M05, RR-01). Missing means TEXT_CHANGED"
+  },
+  "rechecked_in_round": {
+   "type": "integer",
+   "minimum": 2,
+   "maximum": 3,
+   "description": "The later review round that re-checked a FIXED finding (M04, CP-03)"
+  },
+  "recorder_note": {
+   "type": "string",
+   "minLength": 1,
+   "description": "The recorder's view, for example a disagreement with the severity. The severity itself is never changed (M04, CP-02)"
+  }
+ }
+}

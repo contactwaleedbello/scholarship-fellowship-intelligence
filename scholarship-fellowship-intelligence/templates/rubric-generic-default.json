@@ -1,0 +1,14 @@
+{
+ "schema_version": "1.0",
+ "rubric_id": "generic-default-v1",
+ "basis": "GENERIC_DEFAULT",
+ "criteria": [
+  {"criterion_id": "career-programme-alignment", "label": "Career and programme alignment", "weight": 0.20},
+  {"criterion_id": "academic-readiness", "label": "Academic readiness", "weight": 0.15},
+  {"criterion_id": "professional-experience", "label": "Professional experience", "weight": 0.20},
+  {"criterion_id": "leadership-social-impact", "label": "Leadership and social impact", "weight": 0.15},
+  {"criterion_id": "research-technical", "label": "Research and technical competencies", "weight": 0.10},
+  {"criterion_id": "supporting-evidence", "label": "Supporting evidence", "weight": 0.10},
+  {"criterion_id": "strategic-differentiation", "label": "Strategic differentiation", "weight": 0.10}
+ ]
+}

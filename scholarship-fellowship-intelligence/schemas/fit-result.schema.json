@@ -1,0 +1,104 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "fit-result.schema.json",
+ "title": "fit-result",
+ "description": "Fit result (FR-C8\u2013C10). Never a probability.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "candidate_id",
+  "opportunity_id",
+  "cycle",
+  "rubric_id",
+  "assessed_on",
+  "scores",
+  "total",
+  "band",
+  "label"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "candidate_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "opportunity_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "cycle": {
+   "$ref": "common.schema.json#/$defs/cycle"
+  },
+  "rubric_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "assessed_on": {
+   "type": "string",
+   "format": "date"
+  },
+  "scores": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "criterion_id",
+     "score",
+     "observed_evidence",
+     "judgment"
+    ],
+    "properties": {
+     "criterion_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "observed_evidence": {
+      "type": "array",
+      "items": {
+       "$ref": "common.schema.json#/$defs/id"
+      }
+     },
+     "judgment": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "total": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 100
+  },
+  "band": {
+   "enum": [
+    "HIGH_PRIORITY",
+    "STRONG",
+    "CONDITIONAL_FIT",
+    "LOW"
+   ]
+  },
+  "label": {
+   "const": "Provisional fit score. Not a probability of acceptance."
+  },
+  "summary": {
+   "type": "string",
+   "minLength": 1
+  },
+  "below_minimum": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "Criteria scored below the programme's published minimum (FR-C7). Computed by sfi_fit.py"
+  }
+ }
+}

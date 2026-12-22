@@ -1,0 +1,84 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "assistance-log-entry.schema.json",
+ "title": "assistance-log-entry",
+ "description": "One assisted action on an application document (FR-G3). Holds summaries, not candidate text.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "entry_id",
+  "candidate_id",
+  "document_id",
+  "opportunity_id",
+  "cycle",
+  "at",
+  "tool",
+  "mode",
+  "action",
+  "policy_state_at_time"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "entry_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "candidate_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "document_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "opportunity_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "cycle": {
+   "$ref": "common.schema.json#/$defs/cycle"
+  },
+  "at": {
+   "$ref": "common.schema.json#/$defs/datetime"
+  },
+  "tool": {
+   "type": "string",
+   "minLength": 1
+  },
+  "mode": {
+   "enum": [
+    "COACH",
+    "DRAFT",
+    "MINIMUM"
+   ]
+  },
+  "action": {
+   "type": "string",
+   "minLength": 1
+  },
+  "request_summary": {
+   "type": "string",
+   "minLength": 1
+  },
+  "change_summary": {
+   "type": "string",
+   "minLength": 1
+  },
+  "policy_state_at_time": {
+   "enum": [
+    "NOT_YET_CHECKED",
+    "CHECKED_SILENT",
+    "CHECKED_RESTRICTED",
+    "CHECKED_BANNED"
+   ]
+  },
+  "risk_acknowledged": {
+   "type": "boolean"
+  },
+  "policy_action": {
+   "type": "string",
+   "minLength": 1,
+   "description": "The policy's permitted action this help falls under"
+  }
+ }
+}

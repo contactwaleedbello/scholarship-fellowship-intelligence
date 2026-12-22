@@ -1,0 +1,125 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "common.schema.json",
+ "title": "common",
+ "description": "Shared definitions for SFI contracts.",
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+  },
+  "cycle": {
+   "type": "string",
+   "pattern": "^[0-9]{4}(-[0-9]{2,4})?$",
+   "description": "Application cycle, e.g. 2027 or 2027-28"
+  },
+  "date": {
+   "type": "string",
+   "format": "date"
+  },
+  "datetime": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "url": {
+   "type": "string",
+   "pattern": "^https?://[^\\s]+$"
+  },
+  "sensitivity": {
+   "enum": [
+    "NORMAL",
+    "SENSITIVE",
+    "SPECIAL_CATEGORY"
+   ]
+  },
+  "evidence_state": {
+   "enum": [
+    "VERIFIED",
+    "CANDIDATE_CONFIRMED",
+    "SELF_REPORTED",
+    "UNVERIFIED",
+    "CONTRADICTED",
+    "OUTDATED"
+   ]
+  },
+  "severity": {
+   "enum": [
+    "CRITICAL",
+    "HIGH",
+    "MEDIUM",
+    "LOW",
+    "ADVISORY"
+   ]
+  },
+  "provenance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "source_type",
+    "recorded_on"
+   ],
+   "properties": {
+    "source_type": {
+     "enum": [
+      "CANDIDATE_STATED",
+      "CANDIDATE_DOCUMENT",
+      "OFFICIAL_SOURCE",
+      "SECONDARY_SOURCE",
+      "SFI_INFERRED"
+     ]
+    },
+    "source_ref": {
+     "type": "string",
+     "minLength": 1
+    },
+    "recorded_on": {
+     "type": "string",
+     "format": "date"
+    }
+   }
+  },
+  "field": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "value",
+    "sensitivity",
+    "provenance"
+   ],
+   "properties": {
+    "value": {
+     "type": [
+      "string",
+      "number",
+      "boolean",
+      "null"
+     ]
+    },
+    "sensitivity": {
+     "$ref": "common.schema.json#/$defs/sensitivity"
+    },
+    "provenance": {
+     "$ref": "common.schema.json#/$defs/provenance"
+    },
+    "since": {
+     "$ref": "common.schema.json#/$defs/partial_date",
+     "description": "Optional. Since when the value has been true (start of a job, a residence, a degree)"
+    },
+    "until": {
+     "$ref": "common.schema.json#/$defs/partial_date",
+     "description": "Optional. Until when the value was true; leave out if it still is"
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 300,
+     "description": "Optional. The candidate's own comment beside the value (M10, SK-18). Same sensitivity as the value. Never an identity number"
+    }
+   }
+  },
+  "partial_date": {
+   "type": "string",
+   "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+   "description": "A year, a month (YYYY-MM) or a day (YYYY-MM-DD). For job and study dates the candidate may know only the year or month"
+  }
+ }
+}

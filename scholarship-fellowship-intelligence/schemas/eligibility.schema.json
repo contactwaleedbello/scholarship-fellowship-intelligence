@@ -1,0 +1,107 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "eligibility.schema.json",
+ "title": "eligibility",
+ "description": "Per-criterion eligibility (FR-C1\u2013C5, M01/07 \u00a72.2).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "candidate_id",
+  "opportunity_id",
+  "cycle",
+  "assessed_on",
+  "criteria"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "candidate_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "opportunity_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "cycle": {
+   "$ref": "common.schema.json#/$defs/cycle"
+  },
+  "assessed_on": {
+   "type": "string",
+   "format": "date"
+  },
+  "criteria": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "criterion_id",
+     "text",
+     "mandatory",
+     "state",
+     "source_id",
+     "rule_layer"
+    ],
+    "properties": {
+     "criterion_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "mandatory": {
+      "type": "boolean"
+     },
+     "state": {
+      "enum": [
+       "PASS",
+       "FAIL",
+       "UNKNOWN",
+       "NOT_APPLICABLE",
+       "CONDITIONAL"
+      ]
+     },
+     "source_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "rule_layer": {
+      "enum": [
+       "FUNDER",
+       "CONSORTIUM",
+       "UNIVERSITY",
+       "OTHER"
+      ]
+     },
+     "evidence_ids": {
+      "type": "array",
+      "items": {
+       "$ref": "common.schema.json#/$defs/id"
+      }
+     },
+     "condition": {
+      "type": "string",
+      "minLength": 1
+     },
+     "condition_due": {
+      "type": "string",
+      "format": "date"
+     },
+     "condition_source_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "question": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Question or research task raised by UNKNOWN"
+     }
+    }
+   }
+  }
+ }
+}

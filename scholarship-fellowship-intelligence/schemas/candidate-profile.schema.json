@@ -1,0 +1,127 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "candidate-profile.schema.json",
+ "title": "candidate-profile",
+ "description": "Candidate profile. Lives only in the candidate data folder (FR-A1\u2013A6).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "candidate_id",
+  "profile_version",
+  "updated_on",
+  "consent",
+  "fields"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "candidate_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "profile_version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "updated_on": {
+   "type": "string",
+   "format": "date"
+  },
+  "consent": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "data_storage",
+    "recorded_on"
+   ],
+   "properties": {
+    "data_storage": {
+     "type": "boolean"
+    },
+    "recorded_on": {
+     "type": "string",
+     "format": "date"
+    },
+    "acting_for_other": {
+     "type": "boolean"
+    }
+   }
+  },
+  "fields": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "common.schema.json#/$defs/field"
+   },
+   "description": "Keyed by field name, e.g. nationality, degree_1_subject"
+  },
+  "goals": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "horizon",
+     "text",
+     "recorded_on"
+    ],
+    "properties": {
+     "horizon": {
+      "enum": [
+       "SHORT",
+       "MEDIUM",
+       "LONG"
+      ]
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "target_date": {
+      "type": "string",
+      "format": "date"
+     },
+     "recorded_on": {
+      "type": "string",
+      "format": "date"
+     }
+    }
+   }
+  },
+  "history": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "field",
+     "old_value",
+     "changed_on",
+     "reason"
+    ],
+    "properties": {
+     "field": {
+      "type": "string",
+      "minLength": 1
+     },
+     "old_value": {
+      "type": [
+       "string",
+       "number",
+       "boolean",
+       "null"
+      ]
+     },
+     "changed_on": {
+      "type": "string",
+      "format": "date"
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}

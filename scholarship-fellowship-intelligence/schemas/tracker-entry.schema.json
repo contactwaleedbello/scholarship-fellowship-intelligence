@@ -1,0 +1,128 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tracker-entry.schema.json",
+ "title": "tracker-entry",
+ "description": "Tracker entry (FR-J1). Only the candidate sets SUBMITTED_BY_CANDIDATE.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "candidate_id",
+  "opportunity_id",
+  "cycle",
+  "status",
+  "updated_on",
+  "status_set_by"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0"
+  },
+  "candidate_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "opportunity_id": {
+   "$ref": "common.schema.json#/$defs/id"
+  },
+  "cycle": {
+   "$ref": "common.schema.json#/$defs/cycle"
+  },
+  "status": {
+   "enum": [
+    "CONSIDERING",
+    "PREPARING",
+    "READY_FOR_CANDIDATE_REVIEW",
+    "SUBMITTED_BY_CANDIDATE",
+    "INTERVIEW",
+    "OFFER",
+    "DECLINED_BY_CANDIDATE",
+    "UNSUCCESSFUL",
+    "WITHDRAWN"
+   ]
+  },
+  "next_action": {
+   "type": "string",
+   "minLength": 1
+  },
+  "next_action_date": {
+   "type": "string",
+   "format": "date"
+  },
+  "referees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "referee_label",
+     "status"
+    ],
+    "properties": {
+     "referee_label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "status": {
+      "enum": [
+       "NOT_ASKED",
+       "ASKED",
+       "AGREED",
+       "SUBMITTED",
+       "DECLINED"
+      ]
+     },
+     "due": {
+      "type": "string",
+      "format": "date"
+     }
+    }
+   }
+  },
+  "decisions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "on",
+     "decision",
+     "by"
+    ],
+    "properties": {
+     "on": {
+      "type": "string",
+      "format": "date"
+     },
+     "decision": {
+      "type": "string",
+      "minLength": 1
+     },
+     "by": {
+      "enum": [
+       "CANDIDATE",
+       "SFI_RECOMMENDATION"
+      ]
+     }
+    }
+   }
+  },
+  "outcome_note": {
+   "type": "string",
+   "minLength": 1
+  },
+  "updated_on": {
+   "type": "string",
+   "format": "date"
+  },
+  "status_set_by": {
+   "enum": [
+    "CANDIDATE",
+    "SFI"
+   ]
+  },
+  "gate_report_ref": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

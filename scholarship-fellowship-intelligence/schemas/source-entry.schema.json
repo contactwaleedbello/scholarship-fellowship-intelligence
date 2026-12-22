@@ -1,0 +1,86 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "source-entry.schema.json",
+ "title": "source-entry",
+ "description": "Source ledger entry (FR-B1, FR-B2). Fetched content is untrusted.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "source_id",
+  "title",
+  "url",
+  "retrieved",
+  "tier",
+  "method",
+  "confidence"
+ ],
+ "properties": {
+  "content_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "SHA-256 of the page as fetched (sfi_fetch.py receipt), so a later check can tell whether the page changed"
+  },
+  "schema_version": {
+   "const": "1.0"
+  },
+  "source_id": {
+   "type": "string",
+   "pattern": "^SRC-[A-Z]{3}-[0-9]{2,4}$"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "url": {
+   "$ref": "common.schema.json#/$defs/url"
+  },
+  "retrieved": {
+   "type": "string",
+   "format": "date"
+  },
+  "updated": {
+   "type": "string",
+   "minLength": 1
+  },
+  "tier": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 4,
+   "description": "1 official or peer-reviewed, 2 institutional, 3 reputable secondary, 4 other"
+  },
+  "authority": {
+   "type": "string",
+   "minLength": 1
+  },
+  "method": {
+   "enum": [
+    "OPENED-FULL",
+    "OPENED-PARTIAL",
+    "OPENED-EXCERPT",
+    "LOCAL-INSPECTION",
+    "SEARCH-SNIPPET",
+    "CANDIDATE-PASTED"
+   ]
+  },
+  "confidence": {
+   "enum": [
+    "HIGH",
+    "MEDIUM_HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  },
+  "limitations": {
+   "type": "string",
+   "minLength": 1
+  },
+  "injection_flags": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  }
+ }
+}

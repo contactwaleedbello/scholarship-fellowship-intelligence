@@ -1,0 +1,4 @@
+# Candidate data must never be committed
+sfi-data/
+*.candidate.json
+__pycache__/

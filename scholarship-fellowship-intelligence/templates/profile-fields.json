@@ -1,0 +1,201 @@
+{
+ "description": "Profile field catalogue for onboarding (mode 6) and updates (mode 7). Ask core fields first, in this order, in one batch. Ask other fields only when a programme rule or rubric in the current task needs them. Never ask for or store identity numbers, passport details, full documents or contact details (rules-integrity.md; pack C6 §1).",
+ "stale_after_days": 365,
+ "fields": [
+  {
+   "name": "age_18_or_over",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "Are you 18 or over? (Yes or no is enough.)",
+   "why": "Under 18: an adult should be involved and SFI collects less (RK-25)",
+   "time_sensitive": true
+  },
+  {
+   "name": "citizenship",
+   "core": true,
+   "sensitivity": "SENSITIVE",
+   "ask": "Which countries are you a citizen of?",
+   "why": "Most eligibility rules turn on citizenship",
+   "time_sensitive": false
+  },
+  {
+   "name": "country_of_residence",
+   "core": true,
+   "sensitivity": "SENSITIVE",
+   "ask": "Which country do you live in now, and since when?",
+   "why": "Residence rules; some programmes exclude residents of the host country",
+   "time_sensitive": true
+  },
+  {
+   "name": "highest_degree_level",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "What is your highest completed degree (or the one you will complete, with the expected date)?",
+   "why": "Degree level rules",
+   "time_sensitive": false
+  },
+  {
+   "name": "highest_degree_subject",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "In what subject?",
+   "why": "Field rules and fit",
+   "time_sensitive": false
+  },
+  {
+   "name": "highest_degree_year",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "In what year did you complete it, or when will you?",
+   "why": "Time-since-degree rules",
+   "time_sensitive": false
+  },
+  {
+   "name": "highest_degree_grade_as_stated",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "What grade or class did you get, exactly as your transcript states it?",
+   "why": "Minimum grade rules. Store it as stated; never convert it",
+   "time_sensitive": false
+  },
+  {
+   "name": "target_level",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "What do you want to study or do next (master's, PhD, fellowship, short course)?",
+   "why": "Matches programmes",
+   "time_sensitive": false
+  },
+  {
+   "name": "target_field",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "In what field?",
+   "why": "Matches programmes and rubrics",
+   "time_sensitive": false
+  },
+  {
+   "name": "earliest_start",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "When is the earliest you could start?",
+   "why": "Cycle choice",
+   "time_sensitive": true
+  },
+  {
+   "name": "current_role",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "What is your current job or role, and since when?",
+   "why": "Work experience rules and fit",
+   "time_sensitive": true
+  },
+  {
+   "name": "work_experience_months",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "How many months of full-time work have you done, counted as each programme counts it? Give the dates of each job",
+   "why": "Minimum experience rules (for example 2,800 hours). Keep the dates so each programme's rule can be applied",
+   "time_sensitive": true
+  },
+  {
+   "name": "funding_need",
+   "core": true,
+   "sensitivity": "SENSITIVE",
+   "ask": "Do you need full funding, part funding, or none?",
+   "why": "Some awards require that you cannot fund yourself",
+   "time_sensitive": true
+  },
+  {
+   "name": "return_obligation_ok",
+   "core": true,
+   "sensitivity": "NORMAL",
+   "ask": "Would you accept a rule that you return to your home country for some years after the award?",
+   "why": "Return obligations (for example Chevening's two years)",
+   "time_sensitive": false
+  },
+  {
+   "name": "english_test_name",
+   "core": false,
+   "sensitivity": "NORMAL",
+   "ask": "Have you taken an English test? Which one?",
+   "why": "Only when a programme or university asks",
+   "time_sensitive": false
+  },
+  {
+   "name": "english_test_score",
+   "core": false,
+   "sensitivity": "NORMAL",
+   "ask": "What score, as the result states it?",
+   "why": "Only when a programme or university asks",
+   "time_sensitive": false
+  },
+  {
+   "name": "english_test_date",
+   "core": false,
+   "sensitivity": "NORMAL",
+   "ask": "On what date?",
+   "why": "Results expire, often after two years",
+   "time_sensitive": true
+  },
+  {
+   "name": "birth_date",
+   "core": false,
+   "sensitivity": "SENSITIVE",
+   "ask": "Only if a programme has an age rule: what is your date of birth?",
+   "why": "Age rules. Store the full date only while that rule is in play",
+   "time_sensitive": false
+  },
+  {
+   "name": "previous_awards_held",
+   "core": false,
+   "sensitivity": "NORMAL",
+   "ask": "Have you held this or a similar award before?",
+   "why": "Some programmes exclude past holders",
+   "time_sensitive": false
+  },
+  {
+   "name": "government_or_employer_ties",
+   "core": false,
+   "sensitivity": "SENSITIVE",
+   "ask": "Only if a programme excludes them: do you work for the programme's funder or a government department it names?",
+   "why": "Exclusion rules",
+   "time_sensitive": true
+  },
+  {
+   "name": "refugee_or_protected_status",
+   "core": false,
+   "sensitivity": "SPECIAL_CATEGORY",
+   "ask": "Only if a programme rule depends on it and the candidate raises it",
+   "why": "Some programmes have routes for refugees. Never ask by default",
+   "time_sensitive": true
+  },
+  {
+   "name": "disability_or_adjustments",
+   "core": false,
+   "sensitivity": "SPECIAL_CATEGORY",
+   "ask": "Only if the candidate raises it, or a programme offers support they want to use",
+   "why": "Adjustments and allowances. Never ask by default",
+   "time_sensitive": false
+  }
+ ],
+ "never_store": [
+  "passport",
+  "national_id",
+  "identity_number",
+  "id_number",
+  "ssn",
+  "social_security",
+  "tax_id",
+  "bank",
+  "card_number",
+  "password",
+  "transcript_file",
+  "document_scan"
+ ],
+ "not_needed": [
+  "email",
+  "phone",
+  "address"
+ ]
+}
