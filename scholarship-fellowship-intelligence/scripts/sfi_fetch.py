@@ -91,13 +91,40 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+MAC_CA_FILE = "/etc/ssl/cert.pem"  # the certificate list that macOS itself ships
+
+
 def _context():
     ctx = ssl.create_default_context()
+    loaded = False
     for var in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"):
         path = os.environ.get(var)
         if path and os.path.isfile(path):
             ctx.load_verify_locations(path)
+            loaded = True
+    # CC-247: Python from python.org on a Mac has no certificates until its "Install Certificates" step is run, so
+    # every HTTPS page fails. If this Python found none, use the list macOS ships. Checking stays on.
+    if not loaded and sys.platform == "darwin" and os.path.isfile(MAC_CA_FILE):
+        try:
+            if ctx.cert_store_stats().get("x509_ca", 0) == 0:
+                ctx.load_verify_locations(MAC_CA_FILE)
+        except (ssl.SSLError, OSError):
+            pass
     return ctx
+
+
+CERT_HINT = ("Python could not verify the site's certificate. This usually means this Python has no certificate list. "
+             "On a Mac with Python from python.org, open Applications > Python 3.x and double-click "
+             "'Install Certificates.command', or run with SSL_CERT_FILE=/etc/ssl/cert.pem. Checking stays on.")
+
+
+def why(exc):
+    """A short true reason for a network error, with a hint when it is the certificate problem (CC-247)."""
+    reason = getattr(exc, "reason", None) or exc
+    text = f"{type(exc).__name__}: {reason}"
+    if isinstance(reason, ssl.SSLCertVerificationError) or "CERTIFICATE_VERIFY_FAILED" in text:
+        return f"{text}. {CERT_HINT}"
+    return text
 
 
 def real_open(url):
@@ -295,7 +322,7 @@ def robots_for(p, opener, cache, wait, gap=MIN_GAP):
         try:
             status, headers, body = opener(url)
         except Exception as e:  # network or protocol trouble: fail closed
-            raise Stop(3, "ROBOTS_UNREADABLE", f"Could not read {url} ({type(e).__name__}). Not fetching (fail closed)")
+            raise Stop(3, "ROBOTS_UNREADABLE", f"Could not read {url} ({why(e)}). Not fetching (fail closed)")
         if status in (301, 302, 303, 307, 308) and headers.get("location"):
             try:  # RR6-13: a redirect the site sends may be malformed; any problem fails closed
                 nxt = urllib.parse.urljoin(url, headers["location"])
@@ -606,7 +633,7 @@ def main(argv=None):
             print(f"{s.status}: {s.message}")
         return s.code
     except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
-        print(f"NETWORK_ERROR: {e}", file=sys.stderr)
+        print(f"NETWORK_ERROR: {why(e)}", file=sys.stderr)
         return 5
     except Exception as e:  # RR6-13: never a traceback with exit 1; stop for this page
         print(f"ERROR: {type(e).__name__}: {e}. Stop for this page", file=sys.stderr)

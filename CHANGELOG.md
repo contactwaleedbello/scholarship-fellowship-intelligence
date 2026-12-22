@@ -34,3 +34,9 @@
 - One code change: `sfi_validate._valid_datetime` pads or cuts the fraction of a second to 6 digits before parsing. Before, a timestamp such as `10:00:00.5Z` was valid on 3.11 and later and refused on 3.9 and 3.10. Now it is valid on all of them. The `sfi_dates` and other date checks already allowed one form only, so they did not change.
 - 3 new tests (`tests/test_m17_python39.py`); the timestamp test fails on 3.9 without the fix.
 - Tested on Linux only. Not tested on a Mac, and not tested on Apple's own Python 3.9 (different SSL library).
+
+## CC-247: Mac certificate fix and a plain network error
+- Found on a real Mac (Python 3.14.11 from python.org): every page fetch stopped with `ROBOTS_UNREADABLE (URLError)` because that Python had no certificate list (`CERTIFICATE_VERIFY_FAILED`). Setting `SSL_CERT_FILE=/etc/ssl/cert.pem` fixed it by hand.
+- `sfi_fetch.py` now does that itself, only on macOS, only when Python found no certificates and no certificate variable is set. Certificate checking stays on.
+- Network errors now name the real reason, and a certificate failure adds the fix. Before they said only `URLError`.
+- 8 new tests (`tests/test_m18_certificates.py`). Tested: the logic with a stand-in, and the message against a real certificate failure on Linux. Not tested: the fallback itself on a Mac. The maintainer's Mac needs to confirm it.

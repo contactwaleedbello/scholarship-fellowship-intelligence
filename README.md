@@ -47,6 +47,8 @@ The script copies the skill to `~/.claude/skills/scholarship-fellowship-intellig
 
 **Python 3.9 or newer.** Check with `python3 --version`. The Python that comes with a Mac (3.9) is enough, so you do not need Homebrew or any extra install. If `python3` is missing or older, install the current version from python.org.
 
+**Mac: "certificate verify failed".** Python from python.org has no certificate list until you run its "Install Certificates" step (Applications, then the Python folder, then `Install Certificates.command`). Since CC-247 the skill uses the certificate list that macOS ships when it finds none, so you should not see this. If you still do, run `SSL_CERT_FILE=/etc/ssl/cert.pem` before the command. Never turn certificate checking off.
+
 **Windows:** use WSL (Windows Subsystem for Linux). Plain Windows Python is not supported, because `sfi_fetch.py` imports two Unix-only modules. This is not tested on Windows.
 
 **Worried about malware?** Read [SECURITY.md](SECURITY.md). It lists everything the skill can run and what I checked.
